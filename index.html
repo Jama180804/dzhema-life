@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe1cf">
+<link rel="manifest" href="manifest.json">
+<title>Карта целей Джемы</title>
+<style>
+:root{
+--bg:#f3eadf;--paper:#fffaf2;--ink:#25231f;--muted:#7b7167;--line:#e4d7c8;
+--leaf:#6f8b67;--leaf2:#a9bd99;--wood:#b68255;--sand:#efd8b8;--rose:#efc8bb;--sky:#d9e9eb;
+--shadow:0 18px 48px rgba(91,68,44,.14);--r:28px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{
+margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);
+background:radial-gradient(circle at 10% 5%,#d7e5cd 0 12%,transparent 32%),
+radial-gradient(circle at 90% 0%,#e4c39e 0 10%,transparent 34%),
+linear-gradient(145deg,#f3eadf,#fbf7ef 48%,#ead9c6);
+}
+.app{max-width:1180px;margin:auto;padding:20px 16px 110px}
+.hero,.card{background:rgba(255,250,242,.94);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow);border-radius:34px}
+.hero{padding:26px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero h1{font-size:36px;letter-spacing:-.05em;margin:10px 0 8px}.hero p{margin:0;color:var(--muted);line-height:1.35}
+.badge{display:inline-block;background:#efe0cd;color:#60462f;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}
+.leaf{position:absolute;right:-10px;top:-20px;font-size:110px;opacity:.18;transform:rotate(-20deg)}
+.screen{display:none}.screen:target{display:block}#home{display:block}body:has(.screen:target) #home{display:none}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:20px;margin-bottom:16px;position:relative;overflow:hidden}.card:before{content:"";position:absolute;right:-45px;top:-55px;width:130px;height:130px;border-radius:50%;background:rgba(169,189,153,.15)}
+h2{font-size:19px;margin:0 0 14px;letter-spacing:-.02em}h3{font-size:14px;color:var(--muted);margin:18px 0 10px}
+.mtitle{font-size:13px;color:var(--muted)}.mvalue{font-size:28px;font-weight:800;letter-spacing:-.05em;margin-top:5px}.msmall{font-size:12px;color:var(--muted);margin-top:4px}
+.progress{height:11px;border-radius:999px;background:#eadfd1;overflow:hidden;margin-top:12px}.bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--leaf2),var(--leaf))}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fffdf7;border-radius:16px;padding:12px;font-size:16px;color:var(--ink)}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ring{background:#f8efe4;border:1px solid var(--line);border-radius:22px;padding:14px;text-align:center}.circle{width:88px;height:88px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:conic-gradient(var(--leaf) 0deg,#e8ddd0 0deg);font-weight:800}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.check{background:#f8efe4;border:1px solid var(--line);border-radius:18px;padding:11px;display:flex;gap:8px;align-items:center;font-size:14px}.check input{width:auto;accent-color:var(--leaf)}
+.routine{display:grid;gap:9px}.routine label{display:grid;grid-template-columns:72px 1fr 28px;gap:10px;align-items:center;background:#f8efe4;border:1px solid var(--line);border-radius:17px;padding:10px;margin:0}.routine b{color:#60462f}.routine span{font-size:13px;color:var(--muted)}.routine input{width:20px;height:20px;accent-color:var(--leaf)}
+.recipe{display:grid;grid-template-columns:90px 1fr 78px;gap:10px;background:#f8efe4;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}.recipe p{margin:4px 0 0;color:var(--muted);font-size:13px}.price{text-align:right;font-weight:800;color:#60462f}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{aspect-ratio:1/1;border-radius:16px;background:#f8efe4;border:1px solid var(--line);display:grid;place-items:center}.day.good{background:#dce7d4}.day.ok{background:#efd8b8}.day.bad{background:#efc8bb}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}th{text-align:left;color:var(--muted);font-size:12px}td{background:#f8efe4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px;font-size:13px}td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+.quote{background:linear-gradient(135deg,#e8f0e2,#fff0d8);border-radius:24px;padding:16px;color:#4b513d;font-weight:750;line-height:1.35}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:17px;padding:12px 14px;background:var(--ink);color:white;font-size:15px}.secondary{background:#e7d8c6;color:#44382d}.danger{background:#986354}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 24px);max-width:760px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:rgba(255,250,242,.88);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:28px;padding:7px;box-shadow:var(--shadow);z-index:9}
+.nav a{text-decoration:none;color:var(--muted);text-align:center;padding:10px 4px;border-radius:20px;font-size:13px}.nav a:active,.nav a:hover{background:var(--ink);color:white}
+.note{color:var(--muted);font-size:13px;line-height:1.42}
+@media(max-width:850px){.grid,.grid3,.formgrid{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.checks{grid-template-columns:1fr 1fr}.rings{grid-template-columns:1fr}.hero h1{font-size:31px}.nav{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+<div class="leaf">🌿</div>
+<span class="badge">личный кабинет • месяц • ежедневная норма</span>
+<h1>Карта целей Джемы</h1>
+<p>Заполняй каждый вечер. Приложение показывает, сколько ты сделала за день и как двигаются вес, кредит, машина и участок.</p>
+</header>
+
+<section id="home" class="screen">
+  <div class="grid4">
+    <div class="card"><div class="mtitle">Вес</div><div class="mvalue"><span id="mWeight">100</span> кг</div><div class="msmall">цель 60 кг</div><div class="progress"><div id="barWeight" class="bar"></div></div></div>
+    <div class="card"><div class="mtitle">Кредит</div><div class="mvalue"><span id="mDebt">300 000</span> ₽</div><div class="msmall">цель 0 ₽</div><div class="progress"><div id="barDebt" class="bar"></div></div></div>
+    <div class="card"><div class="mtitle">Машина</div><div class="mvalue"><span id="mCar">0</span> ₽</div><div class="msmall">цель 800 000 ₽</div><div class="progress"><div id="barCar" class="bar"></div></div></div>
+    <div class="card"><div class="mtitle">Участок</div><div class="mvalue"><span id="mLand">0</span> ₽</div><div class="msmall">цель 600 000 ₽</div><div class="progress"><div id="barLand" class="bar"></div></div></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Норма дня</h2>
+      <div class="rings">
+        <div class="ring"><div id="ringSteps" class="circle">0%</div><b>Шаги</b><br><small><span id="vSteps">0</span> / <span id="tSteps">8000</span></small></div>
+        <div class="ring"><div id="ringWater" class="circle">0%</div><b>Вода</b><br><small><span id="vWater">0</span> / <span id="tWater">2.2</span> л</small></div>
+        <div class="ring"><div id="ringProtein" class="circle">0%</div><b>Белок</b><br><small><span id="vProtein">0</span> / <span id="tProtein">110</span> г</small></div>
+      </div>
+      <h3>Сегодня выполнить</h3>
+      <div class="checks" id="homeChecks"></div>
+    </div>
+    <div class="card">
+      <h2>Распорядок</h2>
+      <div class="routine">
+        <label><b>05:00</b><span>Подъём, вода, вес</span><input type="checkbox"></label>
+        <label><b>05:15</b><span>Умыться, разминка 5–10 мин</span><input type="checkbox"></label>
+        <label><b>05:40</b><span>Завтрак с белком</span><input type="checkbox"></label>
+        <label><b>День</b><span>8 000 шагов, вода, еда по плану</span><input type="checkbox"></label>
+        <label><b>21:00</b><span>Заполнить карту, телефон в сторону</span><input type="checkbox"></label>
+        <label><b>21:30</b><span>Сон. Крайний срок 22:00</span><input type="checkbox"></label>
+      </div>
+    </div>
+  </div>
+  <div class="card"><h2>Фраза дня</h2><div class="quote">Твоя задача сегодня — не стать идеальной. Твоя задача — выполнить норму и не бросить себя.</div></div>
+</section>
+
+<section id="day" class="screen">
+  <div class="grid">
+    <div class="card">
+      <h2>Заполнить день</h2>
+      <div class="formgrid">
+        <div><label>Дата</label><input id="entryDate" type="date"></div>
+        <div><label>Вес</label><input id="entryWeight" type="number" step="0.1"></div>
+        <div><label>Шаги</label><input id="entrySteps" type="number" placeholder="8000"></div>
+        <div><label>Вода, л</label><input id="entryWater" type="number" step="0.1" placeholder="2.2"></div>
+        <div><label>Белок, г</label><input id="entryProtein" type="number" placeholder="110"></div>
+        <div><label>Калории</label><input id="entryCalories" type="number" placeholder="1800"></div>
+        <div><label>Доход ₽</label><input id="entryIncome" type="number" value="0"></div>
+        <div><label>Расход ₽</label><input id="entryExpense" type="number" value="0"></div>
+        <div><label>Кредит ₽</label><input id="entryDebtPay" type="number" value="0"></div>
+        <div><label>Накоплено ₽</label><input id="entrySavings" type="number" value="0"></div>
+        <div><label>Сон, ч</label><input id="entrySleep" type="number" step="0.5" placeholder="7.5"></div>
+        <div><label>Настроение 1–5</label><input id="entryMood" type="number" min="1" max="5"></div>
+      </div>
+      <h3>Галочки дня</h3><div class="checks" id="dailyChecks"></div>
+      <h3>Распорядок дня</h3>
+      <div class="routine" id="routineChecks">
+        <label><b>05:00</b><span>Подъём + вода + вес</span><input type="checkbox" data-routine="wake"></label>
+        <label><b>05:15</b><span>Умыться + 5–10 минут движения</span><input type="checkbox" data-routine="morning"></label>
+        <label><b>05:40</b><span>Завтрак: белок + нормальная еда</span><input type="checkbox" data-routine="breakfast"></label>
+        <label><b>День</b><span>Шаги, вода, еда с собой, без случайных трат</span><input type="checkbox" data-routine="day"></label>
+        <label><b>20:30</b><span>Ужин, еда/форма/сумка на завтра</span><input type="checkbox" data-routine="evening"></label>
+        <label><b>21:00</b><span>Заполнить карту, телефон в сторону</span><input type="checkbox" data-routine="track"></label>
+        <label><b>21:30</b><span>Лечь спать</span><input type="checkbox" data-routine="sleep"></label>
+      </div>
+      <label style="margin-top:12px">Заметка</label><textarea id="entryNote" rows="3" placeholder="что помогло / что мешало"></textarea>
+      <div class="actions"><button id="saveDay">Сохранить день</button><button id="fillExample" class="secondary">Заполнить норму</button></div>
+    </div>
+    <div class="card">
+      <h2>Последние записи</h2>
+      <table><thead><tr><th>Дата</th><th>Вес</th><th>Шаги</th><th>Белок</th><th>Расход</th></tr></thead><tbody id="logTable"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="food" class="screen">
+  <div class="grid">
+    <div class="card">
+      <h2>Лёгкий рацион на день</h2>
+      <div class="recipe"><b>Завтрак</b><p>Творог 200 г + банан/яблоко + чай. Белок ≈ 30 г.</p><div class="price">≈120 ₽</div></div>
+      <div class="recipe"><b>Обед</b><p>Курица 180–200 г + гречка 60 г сухой + салат. Белок ≈ 45 г.</p><div class="price">≈170 ₽</div></div>
+      <div class="recipe"><b>Ужин</b><p>Яйца 2 шт + овощи + кефир/йогурт без сахара. Белок ≈ 25–30 г.</p><div class="price">≈120 ₽</div></div>
+      <div class="recipe"><b>Перекус</b><p>Кефир или яблоко. Если голодно — яйцо/творог.</p><div class="price">≈50 ₽</div></div>
+      <div class="quote">Цель дня: белок + вода + нормальный дефицит без голода.</div>
+    </div>
+    <div class="card">
+      <h2>Покупки на день</h2>
+      <table><thead><tr><th>Продукт</th><th>Кол-во</th><th>Ориентир</th></tr></thead><tbody>
+      <tr><td>Творог</td><td>200 г</td><td>90–130 ₽</td></tr><tr><td>Курица</td><td>200 г</td><td>80–110 ₽</td></tr>
+      <tr><td>Гречка</td><td>60 г</td><td>10–15 ₽</td></tr><tr><td>Яйца</td><td>2 шт</td><td>20–30 ₽</td></tr>
+      <tr><td>Овощи</td><td>300–500 г</td><td>80–150 ₽</td></tr><tr><td>Кефир</td><td>250–500 мл</td><td>50–90 ₽</td></tr>
+      </tbody></table>
+      <p class="note">Ориентир дня: 400–550 ₽. Акции и цены проверяй в приложении магазина.</p>
+    </div>
+  </div>
+</section>
+
+<section id="month" class="screen">
+  <div class="grid">
+    <div class="card">
+      <h2>Настройки месяца</h2>
+      <div class="formgrid">
+        <div><label>Месяц</label><input id="monthName" value="Июль 2026"></div>
+        <div><label>План дохода</label><input id="planIncome" type="number" value="100000"></div>
+        <div><label>Погасить кредит</label><input id="planDebtPay" type="number" value="50000"></div>
+        <div><label>Накопить</label><input id="planSave" type="number" value="15000"></div>
+        <div><label>Шаги/день</label><input id="targetSteps" type="number" value="8000"></div>
+        <div><label>Вода л/день</label><input id="targetWater" type="number" step="0.1" value="2.2"></div>
+        <div><label>Белок г/день</label><input id="targetProtein" type="number" value="110"></div>
+        <div><label>Калории/день</label><input id="targetCalories" type="number" value="1800"></div>
+        <div><label>Сон, часов</label><input id="targetSleep" type="number" step="0.5" value="7.5"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Календарь месяца</h2>
+      <p class="note">Нажимай на день: хороший → обычный → тяжёлый.</p>
+      <div class="calendar" id="calendar"></div>
+    </div>
+  </div>
+  <div class="card"><h2>Итоги месяца</h2><textarea id="monthReview" rows="6" placeholder="Победа. Ошибка. Что изменить."></textarea></div>
+</section>
+
+<section id="goals" class="screen">
+ <div class="grid">
+  <div class="card">
+    <h2>Большие цели</h2>
+    <div class="formgrid">
+      <div><label>Текущий вес</label><input id="curWeight" type="number" step="0.1" value="100"></div>
+      <div><label>Остаток кредита</label><input id="curDebt" type="number" value="300000"></div>
+      <div><label>На машину</label><input id="curCar" type="number" value="0"></div>
+      <div><label>На участок</label><input id="curLand" type="number" value="0"></div>
+      <div><label>Капитал/подушка</label><input id="curCapital" type="number" value="0"></div>
+      <div><label>Цель дохода</label><input id="targetIncome" type="number" value="150000"></div>
+    </div>
+    <div class="actions"><button id="saveGoals">Обновить цели</button></div>
+  </div>
+  <div class="card"><h2>Приоритеты</h2><div class="quote">Сначала кредитки. Потом подушка. Потом машина. Потом участок. Дом строится на стабильности, а не на тревоге.</div></div>
+ </div>
+</section>
+
+<section id="backup" class="screen">
+  <div class="card">
+    <h2>Резервная копия</h2>
+    <p class="note">Данные хранятся в браузере. Раз в неделю скачивай копию.</p>
+    <div class="actions"><button id="exportData">Скачать копию</button><button id="importBtn" class="secondary">Загрузить копию</button><button id="clearData" class="danger">Очистить всё</button></div>
+    <input id="importFile" type="file" accept=".json" style="display:none">
+  </div>
+</section>
+
+<nav class="nav">
+<a href="#home">Главная</a><a href="#day">День</a><a href="#food">Еда</a><a href="#month">Месяц</a><a href="#goals">Цели</a><a href="#backup">Копия</a>
+</nav>
+</div>
+
+<script>
+const habits=["Белок","Вода","Шаги","Тренировка","Без лишних трат","Учёт денег","Сон 7ч+","Учёба/рост"];
+const key="dzhema_goal_app_v3";let state=JSON.parse(localStorage.getItem(key)||"{}");
+if(!state.entries)state.entries={};if(!state.calendar)state.calendar={};if(!state.settings)state.settings={};
+function e(id){return document.getElementById(id)}function fmt(n){return(Number(n)||0).toLocaleString("ru-RU")}function pct(v,m){return Math.max(0,Math.min(100,m?(v/m*100):0))}
+function save(){localStorage.setItem(key,JSON.stringify(state));render()}function ids(){return["monthName","planIncome","planDebtPay","planSave","targetSteps","targetWater","targetProtein","targetCalories","targetSleep","monthReview","curWeight","curDebt","curCar","curLand","curCapital","targetIncome"]}
+function saveSettings(){ids().forEach(id=>{if(e(id))state.settings[id]=e(id).value});localStorage.setItem(key,JSON.stringify(state));render()}
+function checks(target){let box=e(target);if(!box)return;box.innerHTML="";habits.forEach(h=>{let l=document.createElement("label");l.className="check";l.innerHTML=`<input type="checkbox" data-habit="${h}"> ${h}`;box.appendChild(l)})}
+function init(){e("entryDate").value=new Date().toISOString().slice(0,10);ids().forEach(id=>{if(state.settings[id]!==undefined&&e(id))e(id).value=state.settings[id]});checks("homeChecks");checks("dailyChecks");document.querySelectorAll("input,textarea").forEach(x=>x.addEventListener("change",saveSettings));e("saveDay").addEventListener("click",saveDay);e("fillExample").addEventListener("click",fillExample);e("saveGoals").addEventListener("click",saveSettings);e("exportData").addEventListener("click",exportData);e("importBtn").addEventListener("click",()=>e("importFile").click());e("importFile").addEventListener("change",importData);e("clearData").addEventListener("click",clearData);renderCalendar();render()}
+function renderCalendar(){let c=e("calendar");if(!c)return;c.innerHTML="";for(let i=1;i<=31;i++){let d=document.createElement("div");d.className="day "+(state.calendar[i]||"");d.textContent=i;d.addEventListener("click",()=>{let cy=["","good","ok","bad"];let cur=state.calendar[i]||"";state.calendar[i]=cy[(cy.indexOf(cur)+1)%cy.length];save()});c.appendChild(d)}}
+function currentHabits(){return Array.from(document.querySelectorAll("#dailyChecks input")).filter(x=>x.checked).map(x=>x.dataset.habit)}
+function currentRoutine(){return Array.from(document.querySelectorAll("#routineChecks input")).filter(x=>x.checked).map(x=>x.dataset.routine)}
+function saveDay(){saveSettings();let d=e("entryDate").value||new Date().toISOString().slice(0,10);state.entries[d]={date:d,weight:+e("entryWeight").value||null,steps:+e("entrySteps").value||0,water:+e("entryWater").value||0,protein:+e("entryProtein").value||0,calories:+e("entryCalories").value||0,income:+e("entryIncome").value||0,expense:+e("entryExpense").value||0,debtPay:+e("entryDebtPay").value||0,savings:+e("entrySavings").value||0,sleep:+e("entrySleep").value||0,mood:+e("entryMood").value||null,note:e("entryNote").value||"",habits:currentHabits(),routine:currentRoutine()};save()}
+function fillExample(){e("entrySteps").value=8000;e("entryWater").value=2.2;e("entryProtein").value=110;e("entryCalories").value=1800;e("entrySleep").value=7.5;document.querySelectorAll("#dailyChecks input,#routineChecks input").forEach(x=>x.checked=true)}
+function ring(id,p){let c=e(id);if(!c)return;c.style.background=`conic-gradient(var(--leaf) ${Math.round(p*3.6)}deg,#e8ddd0 0deg)`;c.textContent=Math.round(p)+"%"}
+function render(){let s=state.settings, arr=Object.values(state.entries).sort((a,b)=>a.date.localeCompare(b.date));let inc=arr.reduce((a,x)=>a+(+x.income||0),0),debtp=arr.reduce((a,x)=>a+(+x.debtPay||0),0),sav=arr.reduce((a,x)=>a+(+x.savings||0),0);let today=new Date().toISOString().slice(0,10),te=state.entries[today]||{};let ts=+s.targetSteps||8000,tw=+s.targetWater||2.2,tp=+s.targetProtein||110;e("vSteps").textContent=fmt(te.steps||0);e("vWater").textContent=te.water||0;e("vProtein").textContent=te.protein||0;e("tSteps").textContent=fmt(ts);e("tWater").textContent=tw;e("tProtein").textContent=tp;ring("ringSteps",pct(te.steps||0,ts));ring("ringWater",pct(te.water||0,tw));ring("ringProtein",pct(te.protein||0,tp));let weight=+s.curWeight||100;let warr=arr.filter(x=>x.weight);if(warr.length)weight=warr[warr.length-1].weight;let debt=Math.max(0,(+s.curDebt||300000)-debtp),car=(+s.curCar||0)+sav,land=+s.curLand||0;e("mWeight").textContent=weight;e("mDebt").textContent=fmt(debt);e("mCar").textContent=fmt(car);e("mLand").textContent=fmt(land);e("barWeight").style.width=pct(100-weight,40)+"%";e("barDebt").style.width=pct(300000-debt,300000)+"%";e("barCar").style.width=pct(car,800000)+"%";e("barLand").style.width=pct(land,600000)+"%";let tb=e("logTable");tb.innerHTML="";arr.slice(-10).reverse().forEach(x=>{let tr=document.createElement("tr");tr.innerHTML=`<td>${x.date}</td><td>${x.weight||""}</td><td>${fmt(x.steps)}</td><td>${x.protein||""}</td><td>${fmt(x.expense)}</td>`;tb.appendChild(tr)});renderCalendar()}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="karta-celey-backup.json";a.click()}
+function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{state=JSON.parse(r.result);localStorage.setItem(key,JSON.stringify(state));location.reload()};r.readAsText(f)}
+function clearData(){if(confirm("Очистить всё?")){localStorage.removeItem(key);location.reload()}}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+init();
+</script>
+</body>
+</html>

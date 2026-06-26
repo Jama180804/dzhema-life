@@ -1,0 +1,9 @@
+{
+  "name": "Карта целей Джемы",
+  "short_name": "Карта целей",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f3eadf",
+  "theme_color": "#efe1cf",
+  "icons": []
+}
